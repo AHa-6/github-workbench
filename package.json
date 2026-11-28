@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "name": "operit-github-hub",
+  "version": "0.1.0",
+  "description": "Operit2 native GitHub ToolPkg",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "check": "python3 scripts/check.py",
+    "package": "python3 scripts/package.py"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}
