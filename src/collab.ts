@@ -10,6 +10,16 @@ function positiveNumber(p: Params, key: string): number {
   return value;
 }
 
+// Global object ids (comments, releases, assets) are not per-repo numbers and are
+// already larger than int32, so they must be validated against the safe-integer
+// range instead of the issue/PR number ceiling.
+function objectId(p: Params, key: string): number {
+  if (!present(p, key) || p[key] === null || p[key] === "") throw new Error(`响应缺少 ${key}`);
+  const value = Number(p[key]);
+  if (!Number.isSafeInteger(value) || value < 1) throw new Error(`响应中的 ${key} 不是正的安全整数`);
+  return value;
+}
+
 function optionalNumber(p: Params, key: string, nullable = false): number | null | undefined {
   if (!present(p, key)) return undefined;
   if (p[key] === null && nullable) return null;
@@ -252,7 +262,10 @@ async function addComment(p: Params): Promise<any> {
   if (body === undefined || body === null) throw new Error("请提供 body");
   const root = await repoPath(p);
   const written = expectObject((await request("POST", `${root}/issues/${number}/comments`, {body})).data, "评论创建");
-  const id = positiveNumber({id: written.id}, "id");
+  // Comment ids are global database ids, not per-repo numbers, and they already
+  // exceed the int32 ceiling used for issue/PR numbers (e.g. 6656807519), so the
+  // positiveNumber() bound would reject valid responses. Use a safe-integer check.
+  const id = objectId(written, "id");
   const verified = expectObject((await request("GET", `${root}/issues/comments/${id}`)).data, "评论核验");
   if (verified.id !== id || verified.body !== body) throw new Error("评论创建后核验失败；请读取讨论，不要直接重试");
   return {...verified, verified: true};
@@ -307,7 +320,8 @@ async function reviewPull(p: Params): Promise<any> {
   }
   const root = await repoPath(p), endpoint = `${root}/pulls/${number}/reviews`;
   const written = expectObject((await request("POST", endpoint, body)).data, "审查提交");
-  const id = positiveNumber({id: written.id}, "id");
+  // Review ids are global ids as well; int32 bounds would reject valid values.
+  const id = objectId(written, "id");
   const verified = expectObject((await request("GET", `${endpoint}/${id}`)).data, "审查核验");
   if (verified.id !== id || (verified.pull_request_url && !String(verified.pull_request_url).endsWith(`/pulls/${number}`))) {
     throw new Error("审查提交后核验失败；请读取审查列表，不要直接重试");

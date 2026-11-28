@@ -35,8 +35,11 @@ function fixture(t, options = {}) {
   }]]);
   let nextIssue = 17;
   let nextPull = 31;
-  let nextComment = 70;
-  let nextReview = 80;
+  // Real GitHub comment/review ids are global and already exceed int32 (e.g.
+  // 6656807519). Starting the fixture near that magnitude is what catches the
+  // class of bug where a global id is validated with per-repo number bounds.
+  let nextComment = 6656807518;
+  let nextReview = 6656807600;
   let comment;
   let review;
 
@@ -200,7 +203,11 @@ test("discussion comments are generic and reviews use the pull reviews endpoint"
   const comment = await collab.handlers.add_comment({repo: "owner/repo", issue_number: 31, body: "PR discussion"});
   assert.equal(comment.verified, true);
   assert.ok(calls.some(call => call.method === "POST" && call.pathname === "/repos/owner/repo/issues/31/comments"));
-  assert.ok(calls.some(call => call.method === "GET" && call.pathname === "/repos/owner/repo/issues/comments/71"));
+  // Verify against the id the server actually returned; hardcoding a small number
+  // would hide the global-id magnitude that real GitHub responses use.
+  assert.equal(typeof comment.id, "number");
+  assert.ok(comment.id > 2147483647, `comment id should exceed int32, got ${comment.id}`);
+  assert.ok(calls.some(call => call.method === "GET" && call.pathname === `/repos/owner/repo/issues/comments/${comment.id}`));
 
   const list = await collab.handlers.reviews({repo: "owner/repo", pull_number: 31, page: 2});
   assert.deepEqual(list.items, []);
@@ -208,7 +215,9 @@ test("discussion comments are generic and reviews use the pull reviews endpoint"
   const submitted = await collab.handlers.review_pull({repo: "owner/repo", pull_number: 31, event: "APPROVE"});
   assert.equal(submitted.verified, true);
   assert.ok(calls.some(call => call.method === "POST" && call.pathname === "/repos/owner/repo/pulls/31/reviews"));
-  assert.ok(calls.some(call => call.method === "GET" && call.pathname === "/repos/owner/repo/pulls/31/reviews/81"));
+  // Same reasoning as the comment id: review ids are global, not per-repo.
+  assert.ok(submitted.id > 2147483647, `review id should exceed int32, got ${submitted.id}`);
+  assert.ok(calls.some(call => call.method === "GET" && call.pathname === `/repos/owner/repo/pulls/31/reviews/${submitted.id}`));
 });
 
 test("merge requires a matching head SHA, sends it in PUT, and never retries writes", async t => {

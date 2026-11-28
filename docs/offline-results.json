@@ -1,5 +1,5 @@
 {
-  "validated_at_utc": "2026-11-28T00:33:51.820170+00:00",
+  "validated_at_utc": "2026-11-28T00:47:20.084193+00:00",
   "toolpkg_id": "com.operit.github_workbench",
   "version": "0.1.0",
   "node": "v24.18.1",
@@ -13,7 +13,7 @@
     "tests": {
       "command": "npm test",
       "exit_code": 0,
-      "log_sha256": "efca6a1ca7489cb378db4a783a6f9b394a478146156306e6fcf80748cbd5e97b",
+      "log_sha256": "daaf65e3e59d612a5ea027949b07246fede262e21b9eee378bd9c7d4a9a4acb3",
       "counts": {
         "tests": 320,
         "pass": 320,
@@ -27,7 +27,7 @@
   "input_sha256": {
     "dist/client.js": "0c0fd5a5cd42813dc7ee866322654ed0565a5054fb92a816c36632963c355d31",
     "dist/codec.js": "365e88b7c81d5edc65a4d1b611babc3cc0c2bf4999907a34355649d5091a59c9",
-    "dist/collab.js": "f4c7d61cace783d4cf3884b8c661f289145229f9e9c013a2d67674a3d234c802",
+    "dist/collab.js": "ba465082414a2aadb19a77a3388ab3fd529c64ee61f66ef7ffb1ae0f124ee7f2",
     "dist/delivery.js": "7ad88263fafe02b852b518a04130484a54d19549a6c7ea12f779bd003b461b7b",
     "dist/guide.js": "2701c020cd87c344861a66b6834840d26ea58046f823afdcda5530d4861b97f6",
     "dist/ignore.js": "975351d7dd04840a006424777c8b962bbbbe5154188d62ab83c149cbb6e2e940",
@@ -50,7 +50,7 @@
     "scripts/package.py": "17a072f5af2c1b353ccb8ecb6e80bd72e5d6f24d87900c4c88b9a610bff71612",
     "src/client.ts": "0df1c8166f5fffbe5ff956bca8b5ccffec80d2354eaead4e9929531e8876402d",
     "src/codec.ts": "4bd0179fe470712d93d8ffde2f32a4d21394b6c94ecbb5bf4cb731140a6f3fbc",
-    "src/collab.ts": "1c965941ce580bf013837057b3554e48a77e189d4c80a345ea9296c33ed82053",
+    "src/collab.ts": "a2fa9e0b8696dd9fd5d55634307eb15cff35734fb1645e22f0aa99afa2f0fd04",
     "src/delivery.ts": "2362efc1f2fe1f778a12e1b871d0d2bda15c5737fc4f4b6da4c1681be3ee8e32",
     "src/guide.ts": "1cb798c0baa202fecdea046d5afe16943a6a0db4b36f1b41ce3e19091da03cd1",
     "src/ignore.ts": "0332ed75f30ed66697b57f3582e4694b03d861dbacaccc5e177e8196dfac2cfa",
@@ -65,7 +65,7 @@
     "src/ui/hub.ts": "507a5ffa7e5affc107519a47c9ad668222173b2d1468e767f315359edab87eff",
     "src/upload.ts": "f54c3076167febd4a5a63b2db2ef0254faa8047d82503e35c78087e674d0dd68",
     "tests/assets.test.cjs": "b169f9919ab4f6f32f16f92891ed91a212ae5c3a6609a6f5966b0ed0b7c72207",
-    "tests/collab.test.cjs": "3033b5e4bde38712482debd07c6e89ad3506c7bd5b2103d73dca4898d5b73f5f",
+    "tests/collab.test.cjs": "258cf0ed44cae21ea3b98c79b73fcce2e84b28cd32634865c2a0359f347d5883",
     "tests/core.test.cjs": "87a0c4d606aeb36613553a95f5edd31934b4c5aa12cf39c3861f0e7405434b33",
     "tests/delivery.test.cjs": "994a2aede60576b4d0c9103a0013f3e2f1fc4af11990acf9c94eb937d32e375b",
     "tests/integration.test.cjs": "bcc4d9e57a59658550fff16d056af7d0a8f9cd400be5051e63d290b6416284d2",
