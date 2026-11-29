@@ -132,6 +132,7 @@ npm run package    # 复核哈希并生成确定性 .toolpkg（固定时间戳�
 - 真机（真实网络）：`status`（配额 5000）、`repositories`（登录态 `/user/repos`）、`file`（目录列表）、`search`、`issues`、`releases`、匿名与登录两种路径。
 - 真机（真实写入）：建仓、单文件提交、过期 SHA 拒绝、补丁、整目录提交、重放去重、镜像删除、单文件删除、建分支、创建议题、评论、创建 PR、审查、squash 合并、创建 Release。
 - **Release 附件二进制传输**：上传 267,696 字节，GitHub 返回的 `digest` 与本地 SHA-256 完全一致。
+- 整目录上传的边界：单文件 8 MiB 默认上限、`max_total_bytes`、`max_files` 上限与范围校验、`exclude`、嵌套 `.gitignore`、否定规则无法绕过默认保护、`mirror` 真实删除远端文件——逐项真机实测，共 7 项。
 - 完整逐项记录见 [`tests/ACCEPTANCE.md`](tests/ACCEPTANCE.md)。
 
 **未验证**（不得当作已通过）

@@ -96,3 +96,32 @@
 - `download_asset` 的落盘与重定向处理
 - GitHub Enterprise Server 与其他平台
 - 界面视觉层的实际像素（圆角、阴影、图标解析、窄屏换行、深色对比度）
+
+## 六、整目录上传：上限与忽略规则补测
+
+旧包 `ghu_push_dir` 只有「扫描即提交」一个动作，本项目的 `upload_preview` +
+`upload_commit` 将它拆成两段，并额外提供字节与数量上限。这一轮把上限和忽略规则
+逐项在真机上打穿，七项全过：
+
+| 测试项 | 输入 | 结果 |
+| --- | --- | --- |
+| 单文件 8 MiB 默认上限 | 9 MiB（9,437,184 字节）`big.bin` | 拒绝，报出文件名；远端目录 404，证明建 blob 前就拦截，无残留写入 |
+| `max_file_bytes` 显式放宽 | 同上，传 `10485760` | 通过，9 MiB 文件正常进预览 |
+| `max_total_bytes` | 多文件合计超限，传 `1048576` | 拒绝 |
+| `max_files` 上限 | 5 个文件，传 `3` | 拒绝，并给出可操作建议 |
+| `max_files` 参数范围 | 传 `5000` | 拒绝（工具允许 500/2000 上限） |
+| `exclude` 排除 | `f2.txt,f4.txt` | 只上传 f1/f3/f5 |
+| 嵌套 `.gitignore` | 根 `*.log` / `secret.txt`，子目录 `tmp*.txt` | 三处全部拦住；`.gitignore` 自身正常上传 |
+| 否定规则绕过默认保护 | `.gitignore` 内写 `!node_modules/` | **不能绕过**，仍标为忽略规则 |
+
+### `mirror` 的删除范围是一个容易误解的设计
+
+`mirror:true` 会真的在远端删除本地已不存在的文件（实测：远端 3 文件 → 本地删
+`skip.js` → 预览列出 `{"action":"delete","path":"mirror-demo/skip.js"}` →
+提交后读回远端只剩 `keep.md` 与 `sub/`）。
+
+但 `include` **同时界定 mirror 的删除范围**：不匹配 `include` 的远端文件不会被删。
+第一次测这个时用 `include:"*.md,*.txt"` 预期删掉 `skip.js`，结果它被标为「未匹配
+include」。查源码确认这是**有意的安全设计**，而非 bug：`include` 写错时只会少传，
+不会把远端目录清空。用 `include:"*.nomatch"` 实测得 `files:[]`、零删除，验证了这个
+保护。工具描述已补上这句说明。
